@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Total Schemes</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<header class="bg-green-700 text-white p-5 flex justify-between">
+<h1 class="text-2xl font-bold">🏛 AI Scheme System</h1>
+<nav class="flex gap-6 font-bold">
+<a href="/home">Home</a>
+<a href="/total_schemes">Total Schemes</a>
+<a href="/recommendation">AI Recommendation</a>
+<a href="/admin">Admin Dashboard</a>
+<a href="/profile">Profile</a>
+</nav>
+</header>
+
+<section class="max-w-6xl mx-auto py-10 px-6">
+
+<h2 class="text-3xl font-bold text-green-800 text-center mb-8">
+📊 Available Government Schemes
+</h2>
+
+<div class="bg-white rounded-xl shadow p-6 overflow-x-auto">
+
+<table class="w-full border text-center">
+<tr class="bg-green-700 text-white">
+<th class="p-3 border">Scheme Name</th>
+<th class="p-3 border">Occupation</th>
+<th class="p-3 border">Gender</th>
+<th class="p-3 border">Income Limit</th>
+<th class="p-3 border">Details</th>
+</tr>
+
+{% for s in schemes %}
+<tr>
+<td class="p-3 border">{{ s["Scheme"] }}</td>
+<td class="p-3 border">{{ s["Occupation"] }}</td>
+<td class="p-3 border">{{ s["Gender"] }}</td>
+<td class="p-3 border">₹{{ s["IncomeLimit"] }}</td>
+<td class="p-3 border">
+<a href="/scheme/{{ s['Scheme'] }}" class="text-blue-600 underline">View</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</section>
+
+<footer class="bg-green-700 text-white text-center py-4">
+© 2026 AI Government Scheme Recommendation System
+</footer>
+
+</body>
+</html>

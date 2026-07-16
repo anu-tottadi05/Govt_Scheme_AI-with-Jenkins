@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(rgba(34,193,195,.5),rgba(253,187,45,.5));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.signup-container{
+    background:rgba(255,255,255,.9);
+    padding:25px;
+    border-radius:20px;
+    width:380px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+input{
+    width:100%;
+    padding:11px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:11px;
+    border:none;
+    background:linear-gradient(90deg,#22c1c3,#fdbb2d);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box span{
+    position:absolute;
+    right:12px;
+    top:17px;
+    cursor:pointer;
+}
+
+.error{
+    background:#ffdddd;
+    color:red;
+    padding:10px;
+    border-radius:6px;
+    margin-bottom:10px;
+}
+
+.register-text{
+    margin-top:15px;
+}
+
+.register-text a{
+    color:#2196F3;
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-container">
+<h2>Create Account</h2>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="POST" action="/signup" onsubmit="return validateSignup()">
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<input type="tel" name="phone" id="phone" placeholder="10-digit Phone Number" maxlength="10" required>
+
+<div class="password-box">
+<input type="password" id="password" name="password" placeholder="Create Password" required>
+<span onclick="togglePassword('password')">👁️</span>
+</div>
+
+<div class="password-box">
+<input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+<span onclick="togglePassword('confirm_password')">👁️</span>
+</div>
+
+<button type="submit">Sign Up</button>
+
+</form>
+
+<p class="register-text">
+Already have an account?
+<a href="/login">Login here</a>
+</p>
+
+<p class="register-text">
+<a href="/">Back to Welcome</a>
+</p>
+
+</div>
+
+<script>
+function togglePassword(id){
+    let x = document.getElementById(id);
+    x.type = x.type === "password" ? "text" : "password";
+}
+
+function validateSignup(){
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirm_password").value;
+    let phone = document.getElementById("phone").value;
+
+    if(password.length < 8){
+        alert("Password must be at least 8 characters");
+        return false;
+    }
+
+    if(password !== confirmPassword){
+        alert("Passwords do not match");
+        return false;
+    }
+
+    if(!/^[0-9]{10}$/.test(phone)){
+        alert("Phone number must be exactly 10 digits");
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>

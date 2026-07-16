@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<div style="display:flex;justify-content:space-between;align-items:center;">
+    <h2>Welcome {{ name }} 👋</h2>
+    <a href="/profile">
+        <button style="width:auto;background:#16a34a;">👤 Profile</button>
+    </a>
+</div>
+
+<h2>AI Scheme Recommendation Dashboard</h2>
+
+<div class="dashboard-cards">
+    <div class="dash-card">🤖 AI Recommendation</div>
+    <div class="dash-card">📄 Scheme Details</div>
+    <div class="dash-card">📥 PDF Report</div>
+</div>
+
+<form action="/recommend" method="POST">
+
+<label>Age</label>
+<input type="number" name="age" required>
+
+<label>Gender</label>
+<select name="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<label>Category</label>
+<select name="category">
+<option>OC</option>
+<option>BC-A</option>
+<option>BC-B</option>
+<option>BC-C</option>
+<option>BC-D</option>
+<option>BC-E</option>
+<option>SC</option>
+<option>ST</option>
+</select>
+
+<label>Occupation</label>
+<select name="occupation">
+<option>Student</option>
+<option>Farmer</option>
+<option>Employee</option>
+<option>Unemployed</option>
+<option>Retired</option>
+</select>
+
+<label>Annual Income</label>
+<input type="number" name="income" required>
+
+<label>Disability</label>
+<select name="disability">
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<label>Marital Status</label>
+<select name="marital_status">
+<option>Unmarried</option>
+<option>Married</option>
+</select>
+
+<label>Search Scheme</label>
+<input type="text" name="search" placeholder="Example: PM-KISAN">
+
+<button type="submit">Get Recommendation</button>
+
+</form>
+
+<a href="/logout">
+<button style="background:red;">Logout</button>
+</a>
+
+</div>
+
+</body>
+</html>

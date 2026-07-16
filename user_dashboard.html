@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+<h1>👤 User Dashboard</h1>
+
+<div class="card">
+<p><b>Name:</b> {{ user[0] }}</p>
+<p><b>Email:</b> {{ user[1] }}</p>
+<p><b>Phone:</b> {{ user[2] }}</p>
+</div>
+
+<h2>🔍 Search & Recommendation History</h2>
+
+{% if history %}
+{% for h in history %}
+<div class="future">
+<p><b>Date:</b> {{ h[2] }}</p>
+<p><b>Search:</b> {{ h[0] }}</p>
+<p><b>Recommended Schemes:</b> {{ h[1] }}</p>
+</div>
+{% endfor %}
+{% else %}
+<p>No history found.</p>
+{% endif %}
+
+<br>
+
+<a href="/profile">
+<button>⬅ Back to Profile</button>
+</a>
+
+<br><br>
+
+<a href="/home">
+<button>🏠 Home</button>
+</a>
+
+<br><br>
+
+<a href="/logout">
+<button style="background:red;color:white;">Logout</button>
+</a>
+
+</div>
+</body>
+</html>

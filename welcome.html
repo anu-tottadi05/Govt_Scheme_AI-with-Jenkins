@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Government Scheme Recommendation System</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:#f2f5f7;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:75px;
+    background:#15803d;
+    display:flex;
+    align-items:center;
+    padding:0 40px;
+    color:white;
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+
+    flex:1;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(to right,#102027,#203A43,#2C5364);
+
+    padding:30px;
+
+}
+
+.hero-card{
+
+    width:600px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:18px;
+
+    text-align:center;
+
+    padding:30px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.3);
+
+}
+
+.hero-card h1{
+
+    color:white;
+
+    font-size:34px;
+
+    margin-bottom:15px;
+
+}
+
+.hero-card p{
+
+    color:#e5e7eb;
+
+    font-size:17px;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+}
+
+.green-btn{
+
+    background:#16a34a;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:12px 25px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.green-btn:hover{
+
+    background:#15803d;
+
+}
+
+.yellow-btn{
+
+    background:#facc15;
+
+    color:black;
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:12px 25px;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.yellow-btn:hover{
+
+    background:#eab308;
+
+}
+
+a{
+    text-decoration:none;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    background:#15803d;
+
+    color:white;
+
+    text-align:center;
+
+    padding:15px;
+
+    font-size:16px;
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.hero-card{
+
+width:95%;
+padding:25px;
+
+}
+
+.hero-card h1{
+
+font-size:28px;
+
+}
+
+.hero-card p{
+
+font-size:15px;
+
+}
+
+.hero-buttons{
+
+flex-direction:column;
+
+}
+
+.logo{
+
+font-size:24px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+<div class="logo">
+🏛 AI Scheme System
+</div>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+<div class="hero-card">
+
+<h1>
+AI Government Scheme Recommendation System
+</h1>
+
+<p>
+Find the most suitable Central and State Government schemes based on your
+Age, Gender, Category, Occupation and Annual Income using Artificial Intelligence.
+</p>
+
+<div class="hero-buttons">
+
+<a href="{{ url_for('login') }}">
+<button class="green-btn">🔐 Login</button>
+</a>
+
+<a href="{{ url_for('signup') }}">
+<button class="yellow-btn">📝 Create Account</button>
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+© 2026 AI Government Scheme Recommendation System
+
+</footer>
+
+</body>
+</html>

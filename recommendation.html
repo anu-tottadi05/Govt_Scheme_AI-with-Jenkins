@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Recommendation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<header class="bg-green-700 text-white p-5 flex justify-between items-center">
+<h1 class="text-2xl font-bold">🏛 AI Scheme System</h1>
+
+<nav class="flex gap-6 font-bold">
+<a href="/home">Home</a>
+<a href="/total_schemes">Total Schemes</a>
+<a href="/recommendation">AI Recommendation</a>
+<a href="/admin">Admin Dashboard</a>
+<a href="/profile">Profile</a>
+</nav>
+</header>
+
+<section class="max-w-5xl mx-auto py-10 px-6">
+
+<h2 class="text-3xl font-bold text-green-800 text-center mb-8">
+🤖 AI Scheme Recommendation Form
+</h2>
+
+<form action="/recommend" method="POST"
+class="bg-white p-8 rounded-xl shadow grid grid-cols-1 md:grid-cols-2 gap-5">
+
+<input class="border p-3 rounded" type="text" name="full_name" placeholder="Full Name" required>
+
+<input class="border p-3 rounded" type="number" name="age" placeholder="Age" required>
+
+<select class="border p-3 rounded" name="gender" required>
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<select class="border p-3 rounded" name="education" required>
+    <option value="">Select Qualification</option>
+    <option>Below 10th</option>
+    <option>10th</option>
+    <option>Intermediate</option>
+    <option>Diploma</option>
+    <option>Degree</option>
+    <option>B.Tech</option>
+    <option>M.Tech</option>
+    <option>Post Graduate</option>
+    <option>Ph.D</option>
+    <option>No Education</option>
+</select>
+
+<select class="border p-3 rounded" name="category" required>
+<option value="">Select Category</option>
+<option>OC</option>
+<option>BC-A</option>
+<option>BC-B</option>
+<option>BC-C</option>
+<option>BC-D</option>
+<option>BC-E</option>
+<option>SC</option>
+<option>ST</option>
+</select>
+
+<select class="border p-3 rounded" name="occupation" required>
+<option value="">Select Occupation</option>
+<option>Student</option>
+<option>Employee</option>
+<option>House Wife</option>
+<option>Farmer</option>
+<option>Self Employee</option>
+<option>Unemployed</option>
+<option>Retired</option>
+</select>
+
+<input class="border p-3 rounded" type="number" name="income" placeholder="Annual Income" required>
+
+<select class="border p-3 rounded" name="marital_status" required>
+<option value="">Select Marital Status</option>
+<option>Unmarried</option>
+<option>Married</option>
+<option>Widow</option>
+<option>Divorced</option>
+</select>
+
+<input class="border p-3 rounded" type="number" name="children" placeholder="No. of Children" required>
+
+<select class="border p-3 rounded" name="disability" required>
+<option value="">Disability</option>
+<option>No</option>
+<option>Yes</option>
+</select>
+
+<input class="border p-3 rounded md:col-span-2" type="text" name="search" placeholder="Search Scheme Name">
+
+<button class="md:col-span-2 bg-green-700 hover:bg-green-800 text-white font-bold py-3 rounded-lg">
+Get Recommendation
+</button>
+
+</form>
+
+</section>
+
+<footer class="bg-green-700 text-white text-center py-4">
+© 2026 AI Government Scheme Recommendation System
+</footer>
+
+</body>
+</html>

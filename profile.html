@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .dashboard-box{
+            text-align:center;
+            padding:30px;
+        }
+
+        .dashboard-buttons{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-top:25px;
+        }
+
+        .dashboard-buttons a{
+            text-decoration:none;
+        }
+
+        .dashboard-buttons button{
+            width:220px;
+            padding:15px;
+            border:none;
+            border-radius:10px;
+            color:white;
+            font-size:17px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .dashboard-buttons button:hover{
+            transform:translateY(-3px);
+        }
+
+        .user-btn{
+            background:#16a34a;
+        }
+
+        .admin-btn{
+            background:#2563eb;
+        }
+
+        .bottom-buttons{
+            margin-top:35px;
+            text-align:center;
+        }
+
+        .bottom-buttons button{
+            width:220px;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            margin:10px;
+        }
+
+        .home-btn{
+            background:#0ea5e9;
+            color:white;
+        }
+
+        .logout-btn{
+            background:#dc2626;
+            color:white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 style="text-align:center;">👤 Profile</h1>
+
+    <div class="card dashboard-box">
+
+        <h2>Select Dashboard</h2>
+
+        <p>
+            Choose the dashboard you want to access.
+        </p>
+
+        <div class="dashboard-buttons">
+
+            <a href="{{ url_for('user_dashboard') }}">
+                <button class="user-btn">
+                    👤 User Dashboard
+                </button>
+            </a>
+
+            <a href="{{ url_for('admin_dashboard') }}">
+                <button class="admin-btn">
+                    🛠 Admin Dashboard
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="bottom-buttons">
+
+        <a href="/home">
+            <button class="home-btn">
+                🏠 Home
+            </button>
+        </a>
+
+        <a href="/logout">
+            <button class="logout-btn">
+                🚪 Logout
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

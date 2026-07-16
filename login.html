@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(rgba(34,193,195,.5),rgba(253,187,45,.5));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.login-container{
+    background:rgba(255,255,255,.88);
+    padding:30px;
+    border-radius:20px;
+    width:380px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:linear-gradient(90deg,#22c1c3,#fdbb2d);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    border-radius:6px;
+    cursor:pointer;
+}
+.password-box{ position:relative; }
+.password-box span{
+    position:absolute;
+    right:12px;
+    top:22px;
+    cursor:pointer;
+}
+.error{
+    background:#ffdddd;
+    color:red;
+    padding:10px;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Welcome Back!</h2>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/login" autocomplete="off">
+        <input type="email" name="email" placeholder="Enter your email" autocomplete="off" value="" required>
+
+        <div class="password-box">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="new-password" value="" minlength="8" required>
+            <span onclick="togglePassword()">👁️</span>
+        </div>
+
+        <button type="submit">Log in</button>
+    </form>
+
+    <p>
+        Don't have an account?
+        <a href="/signup">Sign Up</a>
+    </p>
+</div>
+
+<script>
+function togglePassword(){
+    var x = document.getElementById("password");
+    x.type = x.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

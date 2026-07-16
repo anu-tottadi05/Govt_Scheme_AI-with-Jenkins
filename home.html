@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Scheme Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<header class="bg-green-700 text-white sticky top-0 z-50 shadow-md">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-5">
+
+<h1 class="text-2xl font-bold">
+🏛 AI <span class="text-yellow-300">Scheme System</span>
+</h1>
+
+<nav class="flex gap-6 font-bold items-center">
+<a href="/home" class="hover:text-yellow-300">Home</a>
+<a href="/total_schemes" class="hover:text-yellow-300">Total Schemes</a>
+<a href="/recommendation" class="hover:text-yellow-300">AI Recommendation</a>
+<a href="/admin" class="hover:text-yellow-300">Admin Dashboard</a>
+
+<a href="/profile">
+<img src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+class="w-10 h-10 rounded-full border-2 border-white">
+</a>
+</nav>
+
+</div>
+</header>
+
+<section class="bg-gray-800 min-h-[85vh] flex items-center justify-center px-6">
+
+<div class="bg-gray-700 text-white max-w-5xl w-full rounded-xl p-10 text-center shadow-lg">
+
+<h2 class="text-4xl font-bold mb-4">
+Welcome {{ name }} 👋
+</h2>
+
+<p class="text-xl mb-10">
+Find eligible Government schemes using Artificial Intelligence.
+</p>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+
+<a href="/home" class="bg-white text-green-800 p-8 rounded-xl font-bold shadow hover:scale-105 transition">
+<div class="text-4xl mb-3">🏠</div>
+Home
+</a>
+
+<a href="/total_schemes" class="bg-white text-blue-800 p-8 rounded-xl font-bold shadow hover:scale-105 transition">
+<div class="text-4xl mb-3">📊</div>
+Total Schemes
+<div class="text-3xl mt-2">{{ total_schemes }}</div>
+</a>
+
+<a href="/recommendation" class="bg-white text-purple-800 p-8 rounded-xl font-bold shadow hover:scale-105 transition">
+<div class="text-4xl mb-3">🤖</div>
+AI Recommendation
+</a>
+
+<a href="/admin" class="bg-white text-red-700 p-8 rounded-xl font-bold shadow hover:scale-105 transition">
+<div class="text-4xl mb-3">👨‍💼</div>
+Admin Dashboard
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer class="bg-green-700 text-white text-center py-4">
+© 2026 AI Government Scheme Recommendation System
+</footer>
+
+</body>
+</html>

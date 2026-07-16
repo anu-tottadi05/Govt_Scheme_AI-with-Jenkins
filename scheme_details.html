@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scheme Details</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+.info-section{
+    margin-bottom:25px;
+    padding-bottom:18px;
+    border-bottom:1px solid #ccc;
+}
+.info-section p{
+    margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>📋 Government Scheme Details</h1>
+
+<div class="card">
+
+<h2>{{ scheme["Scheme"] }}</h2>
+
+<div class="info-section">
+    <p><b>📂 Category:</b> {{ scheme["Category"] }}</p>
+    <p><b>👤 Occupation:</b> {{ scheme["Occupation"] }}</p>
+    <p><b>🚻 Gender:</b> {{ scheme["Gender"] }}</p>
+</div>
+
+<div class="info-section">
+    <p><b>🎂 Age Limit:</b> {{ scheme["MinAge"] }} - {{ scheme["MaxAge"] }} Years</p>
+    <p><b>💰 Income Limit:</b> ₹{{ scheme["IncomeLimit"] }}</p>
+    <p><b>♿ Disability:</b> {{ scheme["Disability"] }}</p>
+    <p><b>💍 Marital Status:</b> {{ scheme["MaritalStatus"] }}</p>
+</div>
+
+<div class="info-section">
+    <p><b>📄 Required Documents:</b></p>
+    <ul>
+        {% for doc in scheme["RequiredDocuments"].split(",") %}
+        <li>{{ doc.strip() }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="info-section">
+    <h3 style="color:green;">🌐 Official Information</h3>
+    <p><b>Official Source:</b> {{ scheme["OfficialSource"] }}</p>
+    <p><b>Deadline:</b> {{ scheme["LastDateStatus"] }}</p>
+
+    <a href="{{ scheme['ApplyLink'] }}" target="_blank" style="text-decoration:none;">
+        <button style="background:#16a34a;color:white;padding:12px 20px;border:none;border-radius:8px;cursor:pointer;font-size:16px;">
+            🌐 Visit Official Scheme Website
+        </button>
+    </a>
+</div>
+
+</div>
+
+<br>
+
+<a href="/recommendation">
+<button>🔍 New Recommendation</button>
+</a>
+
+<br><br>
+
+<a href="/home">
+<button>🏠 Dashboard</button>
+</a>
+
+<br><br>
+
+<a href="/logout">
+<button style="background:red;color:white;">Logout</button>
+</a>
+
+</div>
+</body>
+</html>
